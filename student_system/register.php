@@ -1,65 +1,10 @@
-<?php
-session_start();
-include 'connection.php';
-
-// Status classification
-function calculateStatus($marks) {
-  if ($marks >= 70) return 'High';
-  elseif ($marks >= 40) return 'Middle';
-  else return 'Low';
-}
-
-// Handle form submission
-if (isset($_POST['submit'])) {
-  $fname = $_POST['firstname'];
-  $lname = $_POST['lastname'];
-  $gender = $_POST['gender'];
-  $phone = $_POST['phone'];
-  $email = $_POST['email'];
-  $dep = $_POST['dep'];
-  $hob = $_POST['hobbies'];
-  $marks = $_POST['marks'];
-  $status = calculateStatus($marks);
-
-  // Transcript upload
-  $file = $_FILES['transcript'];
-  $allowed_types = ['pdf', 'doc', 'docx', 'txt'];
-  $max_size = 50 * 1024; // 50KB
-  $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-  $target_dir = "transcripts/";
-  $target_file = $target_dir . basename($file['name']);
-
-  // Validate file
-  if (!in_array($ext, $allowed_types)) {
-    echo "<div class='alert alert-danger text-center'>Invalid file format.</div>";
-    exit();
-  }
-  if ($file['size'] > $max_size) {
-    echo "<div class='alert alert-warning text-center'>File exceeds 50KB limit.</div>";
-    exit();
-  }
-  if (file_exists($target_file)) {
-    echo "<div class='alert alert-info text-center'>File already exists. Please rename it.</div>";
-    exit();
-  }
-
-  // Move file and insert data
-  if (move_uploaded_file($file['tmp_name'], $target_file)) {
-    $ins = mysqli_query($conn, "INSERT INTO students VALUES ('','$fname','$lname','$gender','$phone','$email','$dep','$hob','$marks','$status','$target_file')");
-    if ($ins) {
-      echo "<div class='alert alert-success text-center'>Student registered successfully with status: $status</div>";
-    } else {
-      echo "<div class='alert alert-danger text-center'>Registration failed!</div>";
-    }
-  } else {
-    echo "<div class='alert alert-danger text-center'>Transcript upload failed.</div>";
-  }
-}
-?>
-
 <?php include 'includes/header.php'; ?>
 <?php include 'includes/navbar.php'; ?>
-
+<?php
+if (!isset($_SESSION['username'])) {
+  header("location:login.php");
+}
+?>
 <div class="container mt-4">
   <div class="row">
     <?php include 'includes/sidebar.php'; ?>
@@ -114,3 +59,60 @@ if (isset($_POST['submit'])) {
 </div>
 
 <?php include 'includes/footer.php'; ?>
+
+<?php
+
+include 'connection.php';
+
+// Status classification
+function calculateStatus($marks) {
+  if ($marks >= 70) return 'High';
+  elseif ($marks >= 40) return 'Middle';
+  else return 'Low';
+}
+if (isset($_POST['submit'])) {
+  $fname = $_POST['firstname'];
+  $lname = $_POST['lastname'];
+  $gender = $_POST['gender'];
+  $phone = $_POST['phone'];
+  $email = $_POST['email'];
+  $dep = $_POST['dep'];
+  $hob = $_POST['hobbies'];
+  $marks = $_POST['marks'];
+  $status = calculateStatus($marks);
+
+  // Transcript upload
+  $file = $_FILES['transcript'];
+  $allowed_types = ['pdf', 'doc', 'docx', 'txt'];
+  $max_size = 50 * 1024; // 50KB
+  $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+  $target_dir = "transcripts/";
+  $target_file = $target_dir . basename($file['name']);
+
+  // Validate file
+  if (!in_array($ext, $allowed_types)) {
+    echo "<div class='alert alert-danger text-center'>Invalid file format.</div>";
+    exit();
+  }
+  if ($file['size'] > $max_size) {
+    echo "<div class='alert alert-warning text-center'>File exceeds 50KB limit.</div>";
+    exit();
+  }
+  if (file_exists($target_file)) {
+    echo "<div class='alert alert-info text-center'>File already exists. Please rename it.</div>";
+    exit();
+  }
+
+  // Move file and insert data
+  if (move_uploaded_file($file['tmp_name'], $target_file)) {
+    $ins = mysqli_query($conn, "INSERT INTO students VALUES ('','$fname','$lname','$gender','$phone','$email','$dep','$hob','$marks','$status','$target_file')");
+    if ($ins) {
+      echo "<div class='alert alert-success text-center'>Student registered successfully with status: $status</div>";
+    } else {
+      echo "<div class='alert alert-danger text-center'>Registration failed!</div>";
+    }
+  } else {
+    echo "<div class='alert alert-danger text-center'>Transcript upload failed.</div>";
+  }
+}
+?>

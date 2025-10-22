@@ -29,6 +29,7 @@ if (isset($_SESSION['username'])) {
       <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
       <li class="nav-item"><a class="nav-link" href="register.php">Register</a></li>
       <li class="nav-item"><a class="nav-link" href="students.php">All Students</a></li>
+       <li class="nav-item"><a class="nav-link" href="report.php">Report</a></li>
     </ul>
 
     <?php if (isset($_SESSION['username'])): ?>

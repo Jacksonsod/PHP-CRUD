@@ -5,7 +5,11 @@ include 'includes/navbar.php';
 include 'includes/session_user.php';
 include 'connection.php';
 ?>
-
+<?php
+if (!isset($_SESSION['username'])) {
+  header("location:login.php");
+}
+?>
 <div class="container mt-4">
   <div class="row">
     <?php include 'includes/sidebar.php'; ?>
@@ -50,7 +54,13 @@ include 'connection.php';
               <?php endif; ?>
             </td>
             <td><a href="update.php?id=<?php echo $result['id']; ?>" class="btn btn-warning btn-sm">Edit</a></td>
-            <td><a href="delete.php?id=<?php echo $result['id']; ?>" class="btn btn-danger btn-sm">Delete</a></td>
+            <td>
+            <a href="delete.php?id=<?php echo $result['id']; ?>"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Are you sure you want to delete this student?');">
+               Delete
+            </a>
+          </td>
           </tr>
           <?php } ?>
         </tbody>

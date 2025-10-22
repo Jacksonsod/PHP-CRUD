@@ -71,7 +71,6 @@ $result = mysqli_query($conn, $query);
     </table>
   </div>
   <div class="text-center mt-3 no-print">
-    <a href="export.php?format=pdf&status=<?php echo $status; ?>" class="btn btn-outline-danger mr-2">Export PDF</a>
     <a href="export.php?format=csv&status=<?php echo $status; ?>" class="btn btn-outline-success mr-2">Export CSV</a>
     <button onclick="window.print()" class="btn btn-outline-primary">Print Report</button>
   </div>

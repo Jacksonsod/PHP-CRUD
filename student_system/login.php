@@ -1,23 +1,18 @@
 <?php
 session_start();
 include 'connection.php';
-include 'includes/header.php';
-
-// Handle login
 if (isset($_POST['login'])) {
   $user = $_POST['username'];
   $pass = $_POST['password'];
 
   $sel = mysqli_query($conn, "SELECT * FROM users WHERE username = '$user' AND password = '$pass'");
   if (mysqli_num_rows($sel) > 0) {
-    $row = mysqli_fetch_assoc($sel);
-
-    // Match credentials
+    $row = mysqli_fetch_array($sel);
     if ($pass === strval($row['password']) && $user === $row['username']) {
       $_SESSION['username'] = $user;
-      $_SESSION['fname'] = $row['fname'];     // Make sure your DB column is 'fname'
-      $_SESSION['lname'] = $row['lname'];     // Make sure your DB column is 'lname'
-      header("Location: students.php");
+      $_SESSION['fname'] = $row['firstname'];    
+      $_SESSION['lname'] = $row['lastname'];  
+      header("Location: index.php");
       exit();
     } else {
       echo "<div class='alert alert-danger text-center'>Invalid credentials</div>";
@@ -27,7 +22,7 @@ if (isset($_POST['login'])) {
   }
 }
 ?>
-
+<?php include 'includes/header.php'; ?>
 <div class="container mt-5">
   <h2>Login</h2>
   <form method="POST" action="">

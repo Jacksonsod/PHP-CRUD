@@ -1,8 +1,10 @@
-<?php include 'includes/header.php'; ?>
+<?php 
+include 'includes/header.php'; 
+?>
 <?php include 'includes/navbar.php'; ?>
 
 <div class="container mt-4">
-  <h2 class="mb-4">Welcome, 👋</h2>
+  <h2 class="mb-4">Welcome, <?php echo $_SESSION['fname'] . " " . $_SESSION['lname'] ?>👋</h2>
 
   <div class="row">
     <!-- Quick Stats -->
